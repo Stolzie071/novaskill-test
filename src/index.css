@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;450;500;550;600;650;700;750;800;900&display=swap');
+
+:root {
+  font-family: 'Golos Text', Arial, sans-serif;
+  color: #191a23;
+  background: #f0f0ee;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
+  line-height: 1.6;
+  --ink: #191a23;
+  --lime: #b9ff66;
+  --muted: #65656c;
+  --line: #d3d3d5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+button { cursor: pointer; color: inherit; border: 0; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #6b35ce; outline-offset: 5px; }
+h1, h2, h3, p { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+::selection { background: var(--lime); color: var(--ink); }
+input[type=range] { accent-color: var(--ink); }
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none!important; animation: none!important; }
+}
