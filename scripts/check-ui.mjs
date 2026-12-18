@@ -3,17 +3,20 @@ import { mkdir } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 
 await mkdir('artifacts', { recursive: true })
+const reportUrl = process.env.REPORT_URL || 'http://127.0.0.1:5188/'
+const screenshotPrefix = process.env.REPORT_URL ? 'published' : 'novaskill'
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
 try {
   for (const viewport of [{ width: 1440, height: 1000 }, { width: 360, height: 900 }]) {
     const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
-    await page.goto('http://127.0.0.1:5188/', { waitUntil: 'networkidle' })
+    const response = await page.goto(reportUrl, { waitUntil: 'networkidle' })
+    assert.equal(response?.status(), 200)
     assert.equal(await page.locator('main > section').count(), 6)
     assert.equal(await page.locator('.kpi-grid strong').first().textContent(), '176')
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `horizontal overflow at ${viewport.width}px`)
-    await page.screenshot({ path: `artifacts/novaskill-${viewport.width}.png`, fullPage: true })
+    await page.screenshot({ path: `artifacts/${screenshotPrefix}-${viewport.width}.png`, fullPage: true })
 
     await page.getByRole('button', { name: 'Июнь', exact: true }).click()
     assert.equal(await page.locator('.kpi-grid strong').first().textContent(), '92')
